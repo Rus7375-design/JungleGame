@@ -91,6 +91,7 @@ public class Player2D : MonoBehaviour
     {
         if (other.CompareTag("Coin"))
         {
+            Juice.Pickup(other.transform.position);
             Destroy(other.gameObject);
             GameState.coins++;
             GameState.score += LevelLoader.Instance.Data.scorePerCoin;
@@ -135,5 +136,10 @@ public class Player2D : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Enemy"))
             GetComponent<Health>().TakeDamage(stats.contactDamage);
+
+        if (other.gameObject.CompareTag("Ground")
+            && Mathf.Abs(other.relativeVelocity.y) > 3f
+            && other.GetContact(0).normal.y > 0.5f)
+            Juice.Land(other.GetContact(0).point);
     }
 }

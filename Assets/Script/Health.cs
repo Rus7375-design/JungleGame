@@ -33,6 +33,7 @@ public class Health : MonoBehaviour
         }
 
         GameAudio.Play(GameAudio.Bank.hurt);
+        Juice.PlayerHurt(transform.position);
         StartCoroutine(Invincibility());
     }
 

@@ -27,6 +27,7 @@ public class BombHazard : Hazard
     {
         CancelInvoke();
         Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        Juice.Explosion(transform.position);
         GameAudio.Play(GameAudio.Bank.explosion);
         Destroy(gameObject);
     }

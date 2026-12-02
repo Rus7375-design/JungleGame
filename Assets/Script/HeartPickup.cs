@@ -8,6 +8,7 @@ public class HeartPickup : MonoBehaviour
         Health h = other.GetComponent<Health>();
         if (h.hp >= h.maxHp) return;     
         h.Heal(h.stats.heartHeal);
+        Juice.Pickup(transform.position);
         Destroy(gameObject);
     }
 }

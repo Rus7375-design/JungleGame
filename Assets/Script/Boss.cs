@@ -22,6 +22,9 @@ public class Boss : MonoBehaviour
 
         if (hpBar != null)
             hpBar.fillAmount = (float)hp / stats.maxHp;
+            
+        Juice.EnemyHit(transform.position);
+        if (TryGetComponent(out HitFlash f)) f.Flash();
 
         if (hp <= 0)
         {

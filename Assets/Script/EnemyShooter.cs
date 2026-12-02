@@ -105,8 +105,14 @@ public class EnemyShooter : MonoBehaviour
         hp--;
         if (hp <= 0)
         {
+            Juice.EnemyDeath(transform.position);
             GameAudio.Play(GameAudio.Bank.enemyDeath);
             Destroy(gameObject);
+        }
+        else
+        {
+            Juice.EnemyHit(transform.position);
+            if (TryGetComponent(out HitFlash f)) f.Flash();
         }
     }
 }
