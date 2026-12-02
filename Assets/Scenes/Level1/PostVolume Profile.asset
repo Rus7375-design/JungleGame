@@ -34,16 +34,16 @@ MonoBehaviour:
     m_Value: 0
   contrast:
     m_OverrideState: 1
-    m_Value: 10
+    m_Value: 19
   colorFilter:
-    m_OverrideState: 1
-    m_Value: {r: 0.9245283, g: 0.13760969, b: 0, a: 1}
+    m_OverrideState: 0
+    m_Value: {r: 0.000038619382, g: 0.000038619382, b: 0.000038619382, a: 1}
   hueShift:
     m_OverrideState: 1
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 5
+    m_Value: 9
 --- !u!114 &7200383219359885239
 MonoBehaviour:
   m_ObjectHideFlags: 3

@@ -9,8 +9,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
+      propertyPath: ShapeModule.type
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: ShapeModule.m_Rotation.x
       value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
+      propertyPath: ShapeModule.radiusThickness
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: InitialModule.maxNumParticles
@@ -34,15 +42,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0.4
+      value: 0.07450981
       objectReference: {fileID: 0}
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 0.4
+      value: 0.2705882
       objectReference: {fileID: 0}
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.4
+      value: 0.5450981
+      objectReference: {fileID: 0}
+    - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
+      propertyPath: InitialModule.gravityModifier.scalar
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.size
@@ -55,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
+      propertyPath: InitialModule.gravityModifier.maxCurve.m_Curve.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1608022065182518412, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[1].time
@@ -155,7 +171,7 @@ PrefabInstance:
     - target: {fileID: 5350612096981154196, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 2b4b1ce26b240d74c83da121905db25f, type: 2}
+      objectReference: {fileID: 2100000, guid: 0c3c09df7b90f02408ff8ee10bb043d1, type: 2}
     - target: {fileID: 7355974490834655576, guid: 5b5d3396dd7db8a4d81332e61fbd047f, type: 3}
       propertyPath: m_Name
       value: FX_Land

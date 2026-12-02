@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1993765155220665635, guid: b788866ec1a3dd44bb6a91efe757edd0, type: 3}
+      propertyPath: m_SortingOrder
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1993765155220665635, guid: b788866ec1a3dd44bb6a91efe757edd0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 2b4b1ce26b240d74c83da121905db25f, type: 2}
