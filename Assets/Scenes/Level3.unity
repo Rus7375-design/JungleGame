@@ -663,8 +663,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneMusic
   clip: {fileID: 8300000, guid: 79e58813231edbc4fabc132fa54635eb, type: 3}
-  loop: 1
-  volume: 0.3
 --- !u!4 &348279550
 Transform:
   m_ObjectHideFlags: 0
@@ -2086,6 +2084,7 @@ GameObject:
   - component: {fileID: 1008493195}
   - component: {fileID: 1008493196}
   - component: {fileID: 1008493197}
+  - component: {fileID: 1008493198}
   m_Layer: 0
   m_Name: BOSS
   m_TagString: Enemy
@@ -2119,7 +2118,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 8256b22501cbe004f8994c19b769f45a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2242,6 +2241,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossAttack
   stats: {fileID: 11400000, guid: 9468c5bf574110846bc32ccf10594796, type: 2}
   bulletPrefab: {fileID: 1055308902222699064, guid: 5600d1b224027ce49bf0b2da49108806, type: 3}
+--- !u!114 &1008493198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008493192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0926d623fce50b4e8ee1f9537e2b49d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  sr: {fileID: 0}
+  flashTime: 0.08
 --- !u!1 &1035204623
 GameObject:
   m_ObjectHideFlags: 0
