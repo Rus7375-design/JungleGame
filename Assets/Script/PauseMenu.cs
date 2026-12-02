@@ -3,10 +3,12 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
+    public static bool Paused;         
     public GameObject pausePanel;
 
     void Start()
     {
+        Paused = false;             
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
         GameAudio.SetPaused(false);
@@ -14,6 +16,7 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
+        Paused = true;                  
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
         GameAudio.SetPaused(true);
@@ -21,6 +24,7 @@ public class PauseMenu : MonoBehaviour
 
     public void Resume()
     {
+        Paused = false;                 
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
         GameAudio.SetPaused(false);

@@ -74,3 +74,15 @@
 2026-11-25  Added a gameOver flag to Health, because a hit and a fall in the same frame called GameOver twice.
 
 2026-11-25  Tested: changed the volume, closed the app, opened it again, the volume stayed. Pause softens the music, resume brings it back.
+
+## Week 13: JUICE PASS
+
+2026-12-02 Added a static class called `Juice`. Enemies, health, coins, hearts, and bombs now trigger only `Juice.EnemyHit`, `EnemyDeath`, `PlayerHurt`, `Pickup`, `Land`, or `Explosion` methods; consequently, no individual game script needs to be aware of particles, screen shake, or "hit-stop" (freeze-frame) effects. The `JuiceSwitch.On` toggle allows for enabling or disabling these effects, which is useful for creating "before/after" comparison videos.
+
+2026-12-02 The hit-flash shader multiplies the texture by the vertex color. Without this, the flash would overwrite the red "wind-up" tint or the gray "stunned" tint applied to the `Patrol`, `Charger`, and `EnemyShooter` enemies via `sr.color`. The flash effect is applied only to enemies and the boss; for the player, the health-related flashing mechanism already toggles `sr.enabled`, which would hide any additional hit-flash effect.
+
+2026-12-02 "Hit-stop" (freeze-frame) is now triggered only when an enemy dies or the player takes damage—rather than on every single hit—to prevent the game from stuttering during rapid-fire sequences. The implementation uses `WaitForSecondsRealtime`, and `timeScale` is reset within `OnDisable` to ensure the game cannot get stuck in a frozen state.
+
+2026-12-02 Post-processing was disabled on the camera, rendering the volume settings ineffective until I re-enabled it. The color filter was too red, tinting the entire screen, so I changed it to a very subtle, warm-toned color.
+
+2026-12-02 The `FX_Land` effect was using an additive material and a white color, which caused the dust to glow. I replaced this with an alpha-blended material in a brown hue and removed the upward-directed gravity component. 02.12.2026 I used particle sizes of 0.1–0.2 from the lecture, but since my camera has an orthographic size of 9, the sparks appeared as tiny white dots. I increased the initial size to 0.3–0.9 and set an initial color for each effect.

@@ -7,7 +7,7 @@ public class HitStop : MonoBehaviour
 
     public void Freeze(float seconds = 0.05f)
     {
-        if (frozen || Time.timeScale == 0f) return;   
+        if (frozen || Time.timeScale == 0f) return;
         StartCoroutine(FreezeRoutine(seconds));
     }
 
@@ -15,10 +15,12 @@ public class HitStop : MonoBehaviour
     {
         frozen = true;
         Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(seconds); 
-        Time.timeScale = 1f;
+        yield return new WaitForSecondsRealtime(seconds);
+        if (!PauseMenu.Paused) Time.timeScale = 1f;  
         frozen = false;
     }
 
-    void OnDisable() { if (frozen) { Time.timeScale = 1f; frozen = false; } }
+    void OnDisable() { 
+        if (frozen) { Time.timeScale = 1f; frozen = false; } 
+        }
 }

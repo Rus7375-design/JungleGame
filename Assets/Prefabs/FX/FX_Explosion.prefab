@@ -54,19 +54,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4475704183095828343, guid: 97a072bb9bcb92f45b88fe5f701ab63a, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 0.25
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 4475704183095828343, guid: 97a072bb9bcb92f45b88fe5f701ab63a, type: 3}
       propertyPath: InitialModule.startSpeed.scalar
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 4475704183095828343, guid: 97a072bb9bcb92f45b88fe5f701ab63a, type: 3}
       propertyPath: InitialModule.startSize.minScalar
-      value: 0.1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4475704183095828343, guid: 97a072bb9bcb92f45b88fe5f701ab63a, type: 3}
       propertyPath: InitialModule.startSpeed.minScalar
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4475704183095828343, guid: 97a072bb9bcb92f45b88fe5f701ab63a, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
