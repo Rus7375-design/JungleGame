@@ -3,43 +3,54 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public ProjectileStats stats;
+    Rigidbody2D rb;
 
-    void Start()
+    void Awake() { rb = GetComponent<Rigidbody2D>(); }
+
+    void OnEnable()
     {
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * stats.speed;
-        Destroy(gameObject, stats.lifetime);
+        rb.linearVelocity = transform.right * stats.speed;
+        Invoke(nameof(Despawn), stats.lifetime);
     }
+
+    void OnDisable() { CancelInvoke(); }
+
+    void Despawn()
+    {
+        if (TryGetComponent(out PooledObject p)) p.Release();
+        else Destroy(gameObject);
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Ground"))
         {
-            Destroy(gameObject);
+            Despawn();
         }
         else if (other.TryGetComponent(out Hazard hazard))
         {
-            hazard.OnShot();     
-            Destroy(gameObject);
+            hazard.OnShot();
+            Despawn();
         }
         else if (other.TryGetComponent(out Boss boss))
         {
             boss.TakeHit();
-            Destroy(gameObject);
+            Despawn();
         }
         else if (other.TryGetComponent(out Patrol patrol))
         {
             patrol.OnShot();
-            Destroy(gameObject);
+            Despawn();
         }
         else if (other.TryGetComponent(out EnemyShooter shooter))
         {
             shooter.OnShot();
-            Destroy(gameObject);
+            Despawn();
         }
         else if (other.TryGetComponent(out Charger charger))
         {
             charger.OnShot();
-            Destroy(gameObject);
+            Despawn();
         }
-
     }
 }

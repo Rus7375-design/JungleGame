@@ -29,7 +29,7 @@ public class BossAttack : MonoBehaviour
         {
             float offset = (i - (stats.bulletsPerVolley - 1) / 2f) * stats.spread;
             Quaternion rot = Quaternion.Euler(0, 0, baseAngle + offset);
-            Instantiate(bulletPrefab, transform.position, rot);
+            Pools.Get(bulletPrefab, transform.position, rot);
         }
     }
 

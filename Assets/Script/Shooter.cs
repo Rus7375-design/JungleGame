@@ -20,7 +20,7 @@ public class Shooter : MonoBehaviour
         bool faceRight = sr.flipX;
         Quaternion rot = faceRight ? Quaternion.identity : Quaternion.Euler(0, 0, 180);
 
-        Instantiate(bulletPrefab, transform.position, rot);
+        Pools.Get(bulletPrefab, transform.position, rot);
         GameAudio.Play(GameAudio.Bank.shoot);
     }
 }

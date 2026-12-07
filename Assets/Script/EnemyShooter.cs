@@ -51,7 +51,7 @@ public class EnemyShooter : MonoBehaviour
                 if (timer >= stats.aimTime)
                 {
                     float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
-                    Instantiate(bulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+                    Pools.Get(bulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
                     SetState(State.Cooldown);
                 }
                 break;

@@ -2,24 +2,35 @@ using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
 {
-    public ProjectileStats stats; 
+    public ProjectileStats stats;
+    Rigidbody2D rb;
 
-    void Start()
+    void Awake() { rb = GetComponent<Rigidbody2D>(); }
+
+    void OnEnable()
     {
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * stats.speed;
-        Destroy(gameObject, stats.lifetime);
-    }   
+        rb.linearVelocity = transform.right * stats.speed;
+        Invoke(nameof(Despawn), stats.lifetime);
+    }
+
+    void OnDisable() { CancelInvoke(); }
+
+    void Despawn()
+    {
+        if (TryGetComponent(out PooledObject p)) p.Release();
+        else Destroy(gameObject);
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
             other.GetComponent<Health>().TakeDamage(stats.damage);
-            Destroy(gameObject);
+            Despawn();
         }
         else if (other.CompareTag("Ground"))
         {
-            Destroy(gameObject);
+            Despawn();
         }
     }
 }
