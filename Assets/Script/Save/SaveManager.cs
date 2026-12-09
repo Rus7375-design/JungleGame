@@ -37,8 +37,10 @@ public class SaveManager : MonoBehaviour
 
     public void ResetToDefaults()
     {
+        string lang = Data.lang;
         Data = new SaveData();
-        VolumeChanged?.Invoke();   
+        Data.lang = lang;
+        VolumeChanged?.Invoke();
     }
 
     void OnApplicationPause(bool paused)

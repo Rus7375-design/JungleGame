@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Kazakh (kk)
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-Kazakh (kk)
+  m_GUID: a75e91d137c8de542a58c05b73f19011
+  m_SerializeEntries:
+  - m_GUID: 8fd054acfe8c2424f945538a4886b75e
+    m_Address: UI_kk
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-kk
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: d8be28ac0ec1f8b42b785ad6a4a6ffc7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: cea4a233d7cfbab46ab2c59426158482, type: 2}
+    - {fileID: 11400000, guid: f06c1d16048d0e341ad2cc8cc702d0a4, type: 2}
+    - {fileID: 11400000, guid: 7f32762aa06ab4e40a85c94e92508215, type: 2}

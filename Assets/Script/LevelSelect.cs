@@ -17,10 +17,10 @@ public class LevelSelect : MonoBehaviour
         {
             bool open = save.IsUnlocked(levels[i].levelNumber);
             buttons[i].interactable = open;
-            buttons[i].GetComponentInChildren<TMP_Text>().text = levels[i].levelName;
+            buttons[i].GetComponentInChildren<TMP_Text>().text = Loc.Get("level") + " " + levels[i].levelNumber;
         }
 
-        bestScoreText.text = "Best score: " + save.Data.bestScore;
+        bestScoreText.text = Loc.Get("best_score") + " " + save.Data.bestScore;
     }
 
     public void Play(int index)

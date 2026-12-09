@@ -10,7 +10,8 @@ public class SaveData
     public int bestScore;
     public List<int> unlockedLevels = new List<int> { 1 };   
     public float musicVol = 1f;       
-    public float sfxVol = 1f;                       
+    public float sfxVol = 1f;                  
+    public string lang = "";
 
     public void Validate()
     {

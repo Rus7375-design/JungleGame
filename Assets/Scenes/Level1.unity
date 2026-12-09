@@ -4442,9 +4442,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1470620666}
     m_Modifications:
+    - target: {fileID: 617525592227727356, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_fontSize
+      value: 44.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 617525592227727356, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1336116902697137624, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
       propertyPath: m_Name
       value: GameOverUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 1336116902697137624, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1994488965943287016, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_fontSize
+      value: 45.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1994488965943287016, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775381161532800744, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_fontSize
+      value: 44.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775381161532800744, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5383449545301855780, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
       propertyPath: m_Pivot.x
@@ -4525,6 +4553,14 @@ PrefabInstance:
     - target: {fileID: 5383449545301855780, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7803674180307211680, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_fontSize
+      value: 41.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7803674180307211680, guid: affc7274a04023249b8e1a9fa8cf226e, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

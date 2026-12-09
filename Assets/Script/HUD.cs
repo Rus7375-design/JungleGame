@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using TMPro;
 
 public class HUD : MonoBehaviour
@@ -9,6 +11,24 @@ public class HUD : MonoBehaviour
     public TMP_Text coinText;
     public TMP_Text timerText;
 
+    string coinsLabel, bossLabel;
+
+    void Start()
+    {
+        RefreshLabels();
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    void OnDestroy() { LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged; }
+
+    void OnLocaleChanged(Locale _) { RefreshLabels(); }
+
+    void RefreshLabels()
+    {
+        coinsLabel = Loc.Get("coins");
+        bossLabel = Loc.Get("boss");
+    }
+
     void Update()
     {
         for (int i = 0; i < hearts.Length; i++)
@@ -17,8 +37,8 @@ public class HUD : MonoBehaviour
         LevelData level = LevelLoader.Instance.Data;
 
         coinText.text = level.coinsRequired > 0
-            ? "Coins: " + GameState.LevelCoins + " / " + level.coinsRequired
-            : "Defeat the boss!";
+            ? coinsLabel + " " + GameState.LevelCoins + " / " + level.coinsRequired
+            : bossLabel;
 
         if (timerText != null)
         {
