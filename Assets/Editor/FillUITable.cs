@@ -18,7 +18,7 @@ public static class FillUITable
         new[] { "cancel",        "Cancel",                                "Отмена",                                "Бас тарту" },
         new[] { "confirm_reset", "Delete all progress and settings?",     "Удалить весь прогресс и настройки?",    "Барлық прогресс пен баптауларды жою керек пе?" },
         new[] { "yes_reset",     "Yes, reset",                            "Да, сбросить",                          "Иә, жою" },
-        new[] { "paused",        "PAUSED",                                "ПАУЗА",                                 "ПАУЗА" },
+        new[] { "paused",        "PAUSED",                                "ПАУЗА",                                 "Үзіліс" },
         new[] { "resume",        "Resume",                                "Продолжить",                            "Жалғастыру" },
         new[] { "menu",          "Menu",                                  "Меню",                                  "Мәзір" },
         new[] { "restart",       "Restart",                               "Заново",                                "Қайта бастау" },
