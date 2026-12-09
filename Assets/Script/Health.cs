@@ -61,6 +61,18 @@ public class Health : MonoBehaviour
         if (gameOver) return;
         gameOver = true;
         GameAudio.Play(GameAudio.Bank.lose, vary: false);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+        if (GameOverUI.Instance != null) GameOverUI.Instance.Show(this);
+        else SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void Revive()
+    {
+        gameOver = false;
+        hp = 1;
+        GameState.hp = hp;
+        if (TryGetComponent(out Player2D p)) transform.position = p.LastSafePos;
+        if (TryGetComponent(out Rigidbody2D rb)) rb.linearVelocity = Vector2.zero;
+        StartCoroutine(Invincibility());
     }
 }

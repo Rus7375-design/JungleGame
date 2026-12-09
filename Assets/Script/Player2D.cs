@@ -7,6 +7,8 @@ public class Player2D : MonoBehaviour
     public PlayerStats stats;
     public Animator gateAnimator;
     public string nextScene;
+    Vector3 lastSafePos;
+    public Vector3 LastSafePos => lastSafePos;
 
     Rigidbody2D rb;
     Animator anim;
@@ -33,6 +35,7 @@ public class Player2D : MonoBehaviour
         coinsTotal = LevelLoader.Instance.Data.coinsRequired;
         startCoins = GameState.coins;
         GameState.available += coinsTotal;
+        lastSafePos = transform.position;
     }
 
     void Update()
@@ -109,7 +112,8 @@ public class Player2D : MonoBehaviour
             levelDone = true;   
             SaveManager.Instance.LevelCompleted(LevelLoader.Instance.Data);
             GameAudio.Play(GameAudio.Bank.win, vary: false);            
-            SceneManager.LoadScene(nextScene);
+            if (Ads.I != null) Ads.I.ShowInterstitial(() => SceneManager.LoadScene(nextScene));
+                else SceneManager.LoadScene(nextScene);
         }
     }
 
@@ -122,6 +126,7 @@ public class Player2D : MonoBehaviour
             if (c.normal.y > 0.5f)
             {
                 onGround = true;
+                lastSafePos = transform.position;
                 return;
             }
         }
