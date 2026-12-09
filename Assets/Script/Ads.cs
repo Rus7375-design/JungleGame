@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using GoogleMobileAds.Api;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using GoogleMobileAds.Ump.Api;
 
 public class Ads : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class Ads : MonoBehaviour
     Action afterInter;
     float lastFullscreen = -999f;
     bool ready;
+    bool initStarted;
     readonly Queue<Action> main = new Queue<Action>();
 
     public bool RewardedReady => ready && rewarded != null && rewarded.CanShowAd();
@@ -35,6 +37,32 @@ public class Ads : MonoBehaviour
     void Start()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+
+        ConsentRequestParameters request = new ConsentRequestParameters();
+        ConsentInformation.Update(request, error => Post(() => OnConsentUpdated(error)));
+    }
+
+    void OnConsentUpdated(FormError error)
+    {
+        if (error != null)
+        {
+        Debug.LogWarning("Consent update: " + error.Message);
+            TryInit();     
+            return;
+        }
+
+        ConsentForm.LoadAndShowConsentFormIfRequired(formError => Post(() =>
+        {
+            if (formError != null) Debug.LogWarning("Consent form: " + formError.Message);
+            TryInit();
+        }));
+    }
+
+    void TryInit()
+    {
+        if (initStarted || !ConsentInformation.CanRequestAds()) return;
+        initStarted = true;
+
         MobileAds.Initialize(_ => Post(() =>
         {
             ready = true;
