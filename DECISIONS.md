@@ -86,3 +86,17 @@
 2026-12-02 Post-processing was disabled on the camera, rendering the volume settings ineffective until I re-enabled it. The color filter was too red, tinting the entire screen, so I changed it to a very subtle, warm-toned color.
 
 2026-12-02 The `FX_Land` effect was using an additive material and a white color, which caused the dust to glow. I replaced this with an alpha-blended material in a brown hue and removed the upward-directed gravity component. 02.12.2026 I used particle sizes of 0.1–0.2 from the lecture, but since my camera has an orthographic size of 9, the sparks appeared as tiny white dots. I increased the initial size to 0.3–0.9 and set an initial color for each effect.
+
+## Week 14-15: RELEASE SPRINT
+
+2026-12-07 The agent assisted AdMob banners. The banner was initially placed over the game’s HUD, obstructing control elements; it has been moved exclusively to the main menu.
+
+2026-12-07  The agent created a script to display interstitial ads, which were triggered every time the character died. A 180-second interval between ad displays was added to comply with app store policies.
+
+2026-12-09  The agent provided guidance on saving the Unity keystore file, which was initially placed in the `Assets` folder. The file has been moved outside the repository, and `*.keystore` has been added to `.gitignore`.
+
+2026-12-09  The agent helped implement an Object Pool for enemies; however, the `Destroy()` method was still being called upon their death. This was replaced with `pool.Release()` in the `EnemyHealth.cs` script, resulting in a stabilized frame rate (FPS) above 55.
+
+2026-12-09  Localization was added using the default font; no issues were encountered with Kazakh characters.
+
+2026-12-09  The agent assisted with the correct Android build configuration. The scripting backend was changed to IL2CPP, and support for the ARM64 architecture was enabled to meet Google Play requirements for the AAB format.
